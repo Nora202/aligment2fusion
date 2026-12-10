@@ -62,16 +62,6 @@ def voxelize(coord, voxel_size=0.05, hash_type="fnv", mode=0):
     else:
         return idx_sort, count
 
-    """
-    #_, idx = np.unique(key, return_index=True)
-    #return idx
-
-    idx_sort = np.argsort(key)
-    key_sort = key[idx_sort]
-    _, idx_start, count = np.unique(key_sort, return_counts=True, return_index=True)
-    idx_list = np.split(idx_sort, idx_start[1:])
-    return idx_list
-    """
 
 
 def voxelize_and_inverse(coord, hash_type="fnv", mode=0):

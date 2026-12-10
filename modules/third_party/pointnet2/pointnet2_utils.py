@@ -376,9 +376,6 @@ class QueryAndGroup(nn.Module):
 class GroupAll(nn.Module):
     r"""
     Groups all features
-
-    Parameters
-    ---------
     """
 
     def __init__(self, use_xyz=True, ret_grouped_xyz=False):

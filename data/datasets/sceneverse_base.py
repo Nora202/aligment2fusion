@@ -18,14 +18,6 @@ from copy import deepcopy
 
 SCAN_DATA = {'ScanNet': {}, '3RScan': {}}
 
-'''
-Usage of this class
-init()
-init_dataset_params()
-load_split()
-init_scan_data()
-
-'''
 class SceneVerseBase(Dataset):
     def __init__(self, cfg, dataset_name, split) -> None:
 

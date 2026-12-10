@@ -59,17 +59,15 @@ class ConvType(Enum):
 
 # Convert the ConvType var to a RegionType var
 conv_to_region_type = {
-    # kernel_size = [k, k, k, 1]
     ConvType.HYPERCUBE: ME.RegionType.HYPER_CUBE,
     ConvType.SPATIAL_HYPERCUBE: ME.RegionType.HYPER_CUBE,
     ConvType.SPATIO_TEMPORAL_HYPERCUBE: ME.RegionType.HYPER_CUBE,
     ConvType.HYPERCROSS: ME.RegionType.HYPER_CROSS,
     ConvType.SPATIAL_HYPERCROSS: ME.RegionType.HYPER_CROSS,
     ConvType.SPATIO_TEMPORAL_HYPERCROSS: ME.RegionType.HYPER_CROSS,
-    ConvType.SPATIAL_HYPERCUBE_TEMPORAL_HYPERCROSS: ME.RegionType.HYPER_CUBE,  # JONAS CHANGE from HYBRID
+    ConvType.SPATIAL_HYPERCUBE_TEMPORAL_HYPERCROSS: ME.RegionType.HYPER_CUBE,
 }
 
-# int_to_region_type = {m.value: m for m in ME.RegionType}
 int_to_region_type = {m: ME.RegionType(m) for m in range(3)}
 
 
@@ -144,7 +142,7 @@ def conv(
         stride,
         dilation,
         region_type=region_type,
-        axis_types=None,  # axis_types JONAS
+        axis_types=None,
         dimension=D,
     )
 

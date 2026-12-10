@@ -189,7 +189,6 @@ class SetCriterion(nn.Module):
 
             loss_masks.append(sigmoid_ce_loss_jit(map, target_mask, num_masks))
             loss_dices.append(dice_loss_jit(map, target_mask, num_masks))
-        # del target_mask
         return {
             "loss_mask": torch.mean(torch.stack(loss_masks)),
             "loss_dice": torch.mean(torch.stack(loss_dices)),

@@ -50,8 +50,6 @@ class Rouge():
         :param refs: list of str : COCO reference sentences for the particular image to be evaluated
         :returns score: int (ROUGE-L score for the candidate evaluated against references)
         """
-        # assert(len(candidate)==0)
-        # assert(len(refs)>0)
         prec = []
         rec = []
 

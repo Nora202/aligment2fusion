@@ -56,7 +56,6 @@ sphinx_rtd_theme = "^0.5.0"
 source = ["src", "*/site-packages"]
 
 [tool.coverage.run]
-# poetry run pytest --cov
 branch = true
 source = ["volumentations"]
 

@@ -40,19 +40,6 @@ def get_dataset(cfg, split):
 
 
 def build_dataloader(cfg, split='train'):
-    """_summary_
-    Unittest:
-        dataloader_train = build_dataloader(default_cfg, split='train')
-        for _item in dataloader_train:
-            print(_item.keys())
-
-    Args:
-        cfg (_type_): _description_
-        split (str, optional): _description_. Defaults to 'train'.
-
-    Returns:
-        _type_: _description_
-    """
     if split == 'train':
         dataset = get_dataset(cfg, split)
         return DataLoader(dataset,

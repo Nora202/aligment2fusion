@@ -84,7 +84,6 @@ def calc_iou(box_a, box_b):
 
 def get_iou(bb1, bb2):
     """Compute IoU of two bounding boxes.
-    ** Define your bod IoU function HERE **
     """
 
     iou3d = calc_iou(bb1, bb2)

@@ -25,7 +25,7 @@ def precook(s, n=4, out=False):
             counts[ngram] += 1
     return counts
 
-def cook_refs(refs, n=4): ## lhuang: oracle will call with "average"
+def cook_refs(refs, n=4):
     '''Takes a list of reference sentences for a single segment
     and returns an object that encapsulates everything that BLEU
     needs to know about them.
@@ -101,7 +101,6 @@ class CiderScorer(object):
             # refs, k ref captions of one image
             for ngram in set([ngram for ref in refs for (ngram,count) in ref.items()]):
                 self.document_frequency[ngram] += 1
-            # maxcounts[ngram] = max(maxcounts.get(ngram,0), count)
 
     def compute_cider(self):
         def counts2vec(cnts):
@@ -109,7 +108,6 @@ class CiderScorer(object):
             Function maps counts of ngram to vector of tfidf weights.
             The function returns vec, an array of dictionary that store mapping of n-gram and tf-idf weights.
             The n-th entry of array denotes length of n-grams.
-            :param cnts:
             :return: vec (array of dict), norm (array of float), length (int)
             """
             vec = [defaultdict(float) for _ in range(self.n)]
@@ -187,6 +185,4 @@ class CiderScorer(object):
         assert(len(self.ctest) >= max(self.document_frequency.values()))
         # compute cider score
         score = self.compute_cider()
-        # debug
-        # print score
         return np.mean(np.array(score)), np.array(score)

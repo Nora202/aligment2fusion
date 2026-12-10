@@ -28,15 +28,6 @@ class DataAugmentor(object):
         self.__dict__.update(d)
 
     def forward(self, data_dict):
-        """
-        Args:
-            data_dict:
-                obj_pcds: (N, 3 + C_in)
-                num_points: (1,)
-                ...
-
-        Returns:
-        """
         aug_dict = self.init_aug(len(data_dict['obj_pcds']))
         for cur_augmentor in self.data_augmentor_queue:
             aug_dict = cur_augmentor(aug_dict=aug_dict)

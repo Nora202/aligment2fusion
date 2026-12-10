@@ -437,7 +437,6 @@ class STRes16UNet18A(STRes16UNet18):
 
 class STResTesseract16UNetBase(STRes16UNetBase):
     pass
-    # CONV_TYPE = ConvType.HYPERCUBE
 
 
 class STResTesseract16UNet18A(STRes16UNet18A, STResTesseract16UNetBase):
