@@ -1,8 +1,8 @@
-# Align2Fusion
+# From Alignment to Fusion in 3D Vision-Language
 
 Train and evaluate Align2Fusion on SceneVerse. Stage 1 trains 3D instance segmentation. Stage 2 trains a shared model for 3D visual grounding, question answering, and object captioning. Triple Alignment coordinates point, voxel, and multi-view image features. Orthogonal Fusion combines modality-specific features for each query.
 
-## Installation
+## 🛠️ Installation
 
 Use Python 3.10, an NVIDIA GPU, and a CUDA 12.1 toolchain with `nvcc`. Run the commands from the repository root.
 
@@ -16,7 +16,7 @@ export PYTHONPATH="$PWD/data/datasets/volumentations/src${PYTHONPATH:+:$PYTHONPA
 
 Build MinkowskiEngine 0.5.4 with CUDA support using the same PyTorch and CUDA versions. See the [MinkowskiEngine installation guide](https://github.com/NVIDIA/MinkowskiEngine#installation).
 
-## Prepare data
+## 📦 Prepare data
 
 1. Download the [SceneVerse base data](https://github.com/scene-verse/sceneverse?tab=readme-ov-file). Set `data.scene_verse_base` to the extracted root containing the dataset folders, including `ScanNet/`.
 2. Download the [segment-level auxiliary data](https://drive.google.com/drive/folders/1em0G5S4aH4lCIfnjLxyFO3DV3Rwuwnqh?usp=share_link). Set `data.scene_verse_aux` to the extracted root containing the segment IDs, segment features, and metadata.
@@ -57,7 +57,7 @@ export METEOR_JAR=/path/to/meteor-1.5/meteor-1.5.jar
 python -m nltk.downloader punkt
 ```
 
-## Training
+## 🚀 Training
 
 ### Stage 1 · 3D instance segmentation
 
@@ -82,7 +82,7 @@ python run.py --config-name unified_tasks_sceneverse \
 
 To resume a run, pass `resume=true` and its original `exp_dir`. For four GPUs, replace `python run.py` with `accelerate launch --multi_gpu --num_processes 4 run.py` and add `num_gpu=4`. Set `dataloader.batchsize` per GPU and adjust `solver.gradient_accumulation_steps` for the target effective batch size.
 
-## Inference and evaluation
+## 📊 Inference and evaluation
 
 ```bash
 python run.py --config-name instseg_sceneverse mode=test eval.save=true \
